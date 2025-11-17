@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Hotel.View.HospedagemContratada"
+             BackgroundColor="Pink"
+             NavigationPage.HasNavigationBar="False">
+
+    <VerticalStackLayout VerticalOptions="CenterAndExpand" Spacing="20" Padding="10">
+
+        <Label Text="Resumo da Hospedagem"
+               FontFamily="Kalam"
+               FontSize="50"
+               TextColor="HotPink"
+               HorizontalTextAlignment="Center"/>
+
+        <Frame Padding="10" Margin="10">
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Local:" TextColor="HotPink"/>
+                <Label x:Name="lblSuite" TextColor="HotPink"/>
+
+                <Label Text="Evento:" TextColor="HotPink"/>
+                <Label x:Name="lblEvento" TextColor="HotPink"/>
+
+                <Label Text="Número de Pessoas:" TextColor="HotPink"/>
+                <Label x:Name="lblPessoas" TextColor="HotPink"/>
+
+                <Label Text="Check-in:" TextColor="HotPink"/>
+                <Label x:Name="lblCheckin" TextColor="HotPink"/>
+
+                <Label Text="Check-out:" TextColor="HotPink"/>
+                <Label x:Name="lblCheckout" TextColor="HotPink"/>
+
+                <Label Text="Estadia (dias):" TextColor="HotPink"/>
+                <Label x:Name="lblEstadia" TextColor="HotPink"/>
+
+                <Label Text="Valor Total:" TextColor="HotPink"/>
+                <Label x:Name="lblValorTotal" TextColor="HotPink"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Button Text="Voltar"
+                BackgroundColor="HotPink"
+                HorizontalOptions="Center"
+                Clicked="Button_Clicked"/>
+    </VerticalStackLayout>
+</ContentPage>

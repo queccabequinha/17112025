@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Hotel.View.ContratacaoHospedagem"
+             Title="Contratacao Hospedagem"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="Pink">
+
+    <VerticalStackLayout VerticalOptions="CenterAndExpand"
+                         Padding="10"
+                         Spacing="10">
+
+        <Label Text="Cálculo da Estadia"
+               FontFamily="Kalam"
+               FontSize="50"
+               TextColor="HotPink"
+               HorizontalTextAlignment="Center"/>
+
+        <Frame Padding="10" Margin="5">
+            <Grid RowDefinitions="Auto" ColumnDefinitions="*, *, 2*">
+                <Label Grid.Row="0" Grid.Column="0" Text="Pessoas:"/>
+                <Label Grid.Row="0" Grid.Column="1"
+                       TextColor="HotPink"
+                       Text="{Binding Value}"
+                       BindingContext="{x:Reference stp_pessoas}" />
+                <Stepper Grid.Row="0" Grid.Column="2"
+                         x:Name="stp_pessoas"
+                         Minimum="1"
+                         Maximum="10"
+                         Increment="1"/>
+            </Grid>
+        </Frame>
+
+        <Frame Padding="10" Margin="5">
+            <VerticalStackLayout>
+                <Label Text="Escolha o Local"
+                       TextTransform="Uppercase"
+                       FontSize="Subtitle"
+                       TextColor="HotPink"/>
+                <Picker x:Name="pck_quarto"
+                        Title="Selecione sua Acomodação"
+                        ItemDisplayBinding="{Binding Descricao}"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Frame Padding="10" Margin="5">
+            <VerticalStackLayout>
+                <Label Text="Nome do Evento"
+                       TextTransform="Uppercase"
+                       FontSize="Subtitle"
+                       TextColor="HotPink"/>
+                <Picker x:Name="pck_evento"
+                        Title="Selecione o Evento"
+                        ItemDisplayBinding="{Binding Nome}"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Frame Padding="10" Margin="5">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Período da Estadia"
+                       TextTransform="Uppercase"
+                       FontSize="Subtitle"
+                       TextColor="HotPink"/>
+
+                <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
+                    <Label Text="Check-in:"/>
+                    <DatePicker x:Name="dtpck_checkin"
+                                DateSelected="dtpck_checkin_DateSelected"
+                                Format="dd/MM/yyyy"/>
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
+                    <Label Text="Check-out:"/>
+                    <DatePicker x:Name="dtpck_checkout"
+                                Format="dd/MM/yyyy"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Button Text="Avançar"
+                BackgroundColor="HotPink"
+                Clicked="Button_Clicked"/>
+
+    </VerticalStackLayout>
+</ContentPage>
